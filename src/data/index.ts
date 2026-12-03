@@ -505,7 +505,7 @@ export const experience: ExperienceEntry[] = [
     location: "Pittsburgh, PA",
     type: "education",
     current: true,
-    note: "Master of Information Systems Management, Business Intelligence & Data Analytics track. Teaching assistant for 11-785 Introduction to Deep Learning.",
+    note: "Master of Information Systems Management, Business Intelligence & Data Analytics track. Teaching assistant for 11-785 Introduction to Deep Learning. Graduate Student Assembly finance representative. Heinz AI Club, fencing club and dance club.",
   },
   {
     company: "Mahindra University",

@@ -87,7 +87,7 @@ export default function About() {
             transition={{ duration: 0.6, delay: 0.40 }}
             className="font-body font-light text-[#6b5744] leading-relaxed text-base mb-5"
           >
-            I love teaching, too. I&apos;m a teaching assistant for Introduction to Deep Learning at CMU, and I&apos;m building a curriculum for Girls Who Code.
+            I love teaching and community, too. At CMU, I&apos;m a teaching assistant for Introduction to Deep Learning and the finance representative on the Graduate Student Assembly, and I&apos;m building a curriculum for Girls Who Code. The rest of my week goes to the Heinz AI Club, the fencing club and the dance club, which I made this semester.
           </motion.p>
           <motion.p
             initial={{ opacity: 0, y: 16 }}
