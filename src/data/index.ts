@@ -13,6 +13,19 @@ export const projects = [
       "Restaurant owners selling on three delivery apps plus their own POS end up with five different reports and no clear answer to a simple question: what did I actually keep this week? For the DoorDash Back House track at ScottyLabs NOVA, my teammate and I built ProfitShield to answer that.\n\nIt imports payout CSVs from DoorDash, Uber Eats and Grubhub, syncs Square orders, and reads supplier invoices into one SQLite database. A financial engine works in integer cents, so every number reconciles exactly, and each finding (like a commission billed above the contract rate) links back to the exact rows that prove it.\n\nThe rule we designed around: code calculates, evidence explains, the owner approves. The AI layer uses OpenRouter tool calling over 8 exact SQL and Python tools, so the model never does the math itself. It also maps unfamiliar CSV columns and reads receipt photos and PDF invoices. Customer, staff, driver, email and phone fields are stripped before storage and before any AI call, and the AI stays off unless the owner approves it. Nothing changes until the owner types an approval phrase, and even then the action is simulated, not pushed to a delivery app.\n\nThe hardest part was being honest with the numbers. If labor and rent aren't loaded, the app says profit is unavailable instead of guessing. We backed it with 112 Python tests, 7 JavaScript tests and 5 browser journeys, with CI on Python 3.9 and 3.12.",
   },
   {
+    id: "giraffe",
+    domains: ["Systems"],
+    title: "Giraffe — Concurrent Board Server",
+    description:
+      "A multi-client TCP server for shared workflow boards (sprints, chores, referral requests), built in pure Python for CMU's Python Systems Fundamentals. Per-board locks keep every claim and move correct under contention, proven by a 25-client load test: invariant held 10/10 runs with locks, broke 10/10 without.",
+    tags: ["Python", "Concurrency", "TCP Sockets", "Threading", "Protocol Design", "Testing"],
+    github: "https://github.com/bhuvanakanakam/giraffe",
+    color: "#f5f0e8",
+    year: "2026",
+    story:
+      "Giraffe is a shared board, like a tiny Jira or Trello, where people claim items and move them across columns. It has two rules that must never break: an item has at most one owner, and no column holds more items than its limit. My team of three (with Ayush Jain and Prithvi Sunilkumar) built it in three milestones: an object model, then a networked client and server, then a server that handles many clients at once. Standard library only, nothing to install.\n\nI designed the wire protocol: newline-delimited JSON over TCP, a 64 KB message cap, and strict validation so a malformed or oversized request gets a clean rejection instead of crashing the server, backed by 21 unit tests. I also built the domain model (one abstract item interface shared by tasks, chores and referral requests), and later redesigned the browser view.\n\nThe part I'm proudest of is the load test. Concurrency bugs hide when clients start one after another, so I made 25 clients wait at a threading.Barrier and fire at the same instant, all racing to claim one item or to squeeze into a column with room for five. The test then reads the board back and checks it against every success reply, because a lost update looks fine in the replies and only shows up in saved state. With one lock per board, exactly 1 claim and 5 moves won in 10 of 10 runs. With the locks switched off, the same test broke the invariant in 10 of 10 runs. That before-and-after is the clearest proof I know of why the lock has to cover the whole check-then-change.",
+  },
+  {
     id: "kaybee-f1",
     domains: ["Full Stack"],
     title: "KayBee F1",
