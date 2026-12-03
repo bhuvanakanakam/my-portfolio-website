@@ -6,11 +6,11 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://bhuvanakanakam.vercel.app"),
   title: "Bhuvana Teja Kanakam — Software Engineer",
   description:
-    "Software engineer building backend systems, data platforms, and applied AI. Projects, writing, and everything in between.",
+    "Software engineer building backend systems, data platforms, and applied AI. Projects, experience, and everything in between.",
   openGraph: {
     title: "Bhuvana Teja Kanakam — Software Engineer",
     description:
-      "Software engineer building backend systems, data platforms, and applied AI. Projects, writing, and everything in between.",
+      "Software engineer building backend systems, data platforms, and applied AI. Projects, experience, and everything in between.",
     url: "https://bhuvanakanakam.vercel.app",
     siteName: "Bhuvana Teja Kanakam",
     images: [{ url: "/og.png", width: 1200, height: 630 }],

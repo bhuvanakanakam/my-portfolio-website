@@ -4,6 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 
+// Set to true to bring back the Writing link (the /writing pages still exist)
+const SHOW_WRITING = false;
+
 const scrollItems = [
   { label: "About", href: "#about" },
   // { label: "Skills", href: "#skills" },
@@ -163,7 +166,8 @@ export default function Nav() {
               </motion.button>
             ))}
 
-            {/* Writing */}
+            {/* Writing (hidden while SHOW_WRITING is false) */}
+            {SHOW_WRITING && (
             <motion.div
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
@@ -182,6 +186,7 @@ export default function Nav() {
                 <span className="absolute -bottom-0.5 left-0 w-0 h-px bg-[#2a2118] transition-all duration-300 group-hover:w-full" />
               </Link>
             </motion.div>
+            )}
           </nav>
 
           {/* Mobile Menu Button */}
@@ -239,6 +244,7 @@ export default function Nav() {
               </motion.button>
             ))}
 
+            {SHOW_WRITING && (
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -253,6 +259,7 @@ export default function Nav() {
                 Writing
               </Link>
             </motion.div>
+            )}
           </motion.div>
         )}
       </AnimatePresence>
