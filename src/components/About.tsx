@@ -47,46 +47,55 @@ export default function About() {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="font-display text-4xl md:text-5xl font-light text-[#2a2118] leading-tight mb-8"
           >
-            <span className="italic text-[#9e8468]">Fully in,</span> or not at all.
+            Everyone gets <span className="italic text-[#9e8468]">the same answer.</span>
           </motion.h2>
-
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.2 }}
+            transition={{ duration: 0.6, delay: 0.20 }}
             className="font-body font-light text-[#6b5744] leading-relaxed text-base mb-5"
           >
-            Hi! I&apos;m Bhuvana, a software engineer focused on backend systems,
-            applied AI, and infrastructure that just works. I most recently
-            worked at insightsoftware, where I built enterprise finance
-            software used by 120+ global clients &mdash; backend services in C#
-            and .NET, frontend systems in React and TypeScript, and the Azure
-            infrastructure between them.
+            Ask a voice assistant something in a rushed voice, then in a calm one, and it answers both the same way. People never do. We notice who we&apos;re talking to and adjust without thinking about it.
           </motion.p>
-
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.25 }}
             className="font-body font-light text-[#6b5744] leading-relaxed text-base mb-5"
           >
-            What I care about most is end-to-end ownership: understanding a
-            system deeply enough to change it with confidence, and leaving it
-            easier to work on than I found it.
+            I&apos;ve always been drawn to the place where technology meets how people feel. During my undergrad, my research was in AI music composition: a system that writes music to evoke a chosen emotion, drawing on the Rasa theory of Indian classical aesthetics. At Carnegie Mellon, I&apos;m helping build Molly, a voice agent that responds to who is speaking, not just what they say. At two hackathons, I built tools for restaurant owners trying to see what they really earn, and for organizers turning a room of strangers into fair teams.
           </motion.p>
-
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.3 }}
+            transition={{ duration: 0.6, delay: 0.30 }}
+            className="font-body font-light text-[#6b5744] leading-relaxed text-base mb-5"
+          >
+            Before CMU, I spent 18 months at insightsoftware building finance software that 120+ companies rely on. That taught me the other half: once people depend on something, it has to just work.
+          </motion.p>
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.6, delay: 0.35 }}
+            className="font-body font-light text-[#6b5744] leading-relaxed text-base mb-5"
+          >
+            Long before code, I learned what it takes to get something right. I&apos;ve danced Kuchipudi since childhood, including a Guinness World Record performance on the rim of a brass plate. I fenced foil at the junior nationals and played softball at the national Federation Cup. Both taught me the same thing: you put in the hours nobody sees, and it shows when it counts.
+          </motion.p>
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.6, delay: 0.40 }}
+            className="font-body font-light text-[#6b5744] leading-relaxed text-base mb-5"
+          >
+            I love teaching, too. I&apos;m a teaching assistant for Introduction to Deep Learning at CMU, and I&apos;m building a curriculum for Girls Who Code.
+          </motion.p>
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.6, delay: 0.45 }}
             className="font-body font-light text-[#6b5744] leading-relaxed text-base"
           >
-            The pattern behind everything I do is depth over dabbling. Years of
-            Kuchipudi led to a Guinness World Record performance. Fencing took
-            me to national championships. Four years of sustained academic work
-            earned a merit scholarship and a top-10 finish in my graduating
-            batch. I bring that same discipline to engineering &mdash; when a
-            problem matters, I stay with it until I understand it completely.
+            Now I&apos;m doing my Master&apos;s in Information Systems at Carnegie Mellon and looking for software and ML engineering internships for summer 2027.
           </motion.p>
         </div>
 
