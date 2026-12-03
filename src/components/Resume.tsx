@@ -55,7 +55,7 @@ export default function Resume() {
   const workEntries = experience.filter(
     (e) => e.type === "work" && e.company !== "Mahindra University"
   );
-  const eduEntry = experience.find((e) => e.type === "education");
+  const eduEntries = experience.filter((e) => e.type === "education");
 
   const idOf = (e: (typeof workEntries)[number]) => `${e.company}|${e.role}`;
   const [openId, setOpenId] = useState<string | null>(null);
@@ -301,7 +301,7 @@ export default function Resume() {
         </div>
 
         {/* ── EDUCATION ──────────────────────────────────────────── */}
-        {eduEntry && (
+        {eduEntries.length > 0 && (
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -312,7 +312,9 @@ export default function Resume() {
               Education
             </p>
 
-            <div className="bg-[#f5f0e8] rounded-lg px-8 py-6">
+            <div className="flex flex-col gap-4">
+            {eduEntries.map((eduEntry) => (
+            <div key={eduEntry.company} className="bg-[#f5f0e8] rounded-lg px-8 py-6">
               <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
                 {/* Left: institution info */}
                 <div>
@@ -339,7 +341,7 @@ export default function Resume() {
 
                 {/* Right: achievement pills */}
                 <div className="flex flex-wrap gap-2 sm:shrink-0">
-                  {["Top 10 of batch", "4-Year Merit Scholar"].map((label) => (
+                  {(eduEntry.badges ?? []).map((label) => (
                     <span
                       key={label}
                       className="font-body text-[11px] px-3 py-1 rounded-full border border-[#c4a882] text-[#9e8468] whitespace-nowrap"
@@ -351,10 +353,13 @@ export default function Resume() {
               </div>
 
               {/* Note */}
-              <p className="font-body font-light text-[#6b5744] text-sm leading-relaxed mt-4 border-t border-[#ddd0bc]/60 pt-4">
-                Bachelor of Technology in Computer Science. Strong focus on distributed
-                systems, machine learning, and systems programming.
-              </p>
+              {eduEntry.note && (
+                <p className="font-body font-light text-[#6b5744] text-sm leading-relaxed mt-4 border-t border-[#ddd0bc]/60 pt-4">
+                  {eduEntry.note}
+                </p>
+              )}
+            </div>
+            ))}
             </div>
           </motion.div>
         )}

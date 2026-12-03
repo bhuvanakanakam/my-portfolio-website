@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-const SHOW_CMU = false;
+const SHOW_CMU = true;
 
 const TYPE_PHRASES = [
   "I build what won't let go.",
@@ -97,7 +97,7 @@ export default function Hero() {
             transition={{ duration: 0.6, delay: 0.2, ease: EASE }}
             className="font-body text-sm tracking-[0.25em] uppercase text-[#9e8468] font-medium"
           >
-            Software Engineer · Backend, Data &amp; Applied AI{SHOW_CMU && " · CMU Master's in Information Systems, 2026"}
+            Software Engineer · Backend, Data &amp; Applied AI{SHOW_CMU && " · Master's at Carnegie Mellon"}
           </motion.p>
         </div>
 
@@ -136,7 +136,7 @@ export default function Hero() {
           transition={{ duration: 0.5, delay: 0.55, ease: "easeOut" }}
           className="font-body font-light text-[#6b5744] text-base md:text-lg mt-8 max-w-lg leading-relaxed"
         >
-          Backend systems, AI tooling, and the production bugs I trace at midnight{SHOW_CMU && ", incoming grad at CMU"}.
+          Backend systems, AI tooling, and the production bugs I trace at midnight{SHOW_CMU && ". Seeking summer 2027 internships"}.
         </motion.p>
 
         {/* CTAs */}

@@ -13,6 +13,19 @@ export const projects = [
       "Restaurant owners selling on three delivery apps plus their own POS end up with five different reports and no clear answer to a simple question: what did I actually keep this week? For the DoorDash Back House track at ScottyLabs NOVA, my teammate and I built ProfitShield to answer that.\n\nIt imports payout CSVs from DoorDash, Uber Eats and Grubhub, syncs Square orders, and reads supplier invoices into one SQLite database. A financial engine works in integer cents, so every number reconciles exactly, and each finding (like a commission billed above the contract rate) links back to the exact rows that prove it.\n\nThe rule we designed around: code calculates, evidence explains, the owner approves. The AI layer uses OpenRouter tool calling over 8 exact SQL and Python tools, so the model never does the math itself. It also maps unfamiliar CSV columns and reads receipt photos and PDF invoices. Customer, staff, driver, email and phone fields are stripped before storage and before any AI call, and the AI stays off unless the owner approves it. Nothing changes until the owner types an approval phrase, and even then the action is simulated, not pushed to a delivery app.\n\nThe hardest part was being honest with the numbers. If labor and rent aren't loaded, the app says profit is unavailable instead of guessing. We backed it with 112 Python tests, 7 JavaScript tests and 5 browser journeys, with CI on Python 3.9 and 3.12.",
   },
   {
+    id: "squadly",
+    domains: ["Full Stack", "AI & Machine Learning"],
+    title: "Squadly",
+    description:
+      "Fair team formation for a cohort, built at HackCMU 2026 (Optimization track). People describe themselves in plain words or by voice, an LLM turns that into a profile, and a constraint solver forms the teams and explains why each group fits.",
+    tags: ["Python", "FastAPI", "OR-Tools CP-SAT", "React", "TypeScript", "Grok API", "Hackathon"],
+    github: "https://github.com/bhuvanakanakam/crewfit-app",
+    color: "#ddd0bc",
+    year: "2026",
+    story:
+      "Forming teams for a class or a hackathon usually means a spreadsheet, a few hours and someone left out. At HackCMU 2026 we built Squadly for the Optimization track to do it fairly and show its reasoning.\n\nPeople describe themselves however they like, typed or spoken. A Grok-powered interview turns that into a structured profile and only asks about what is still missing. The actual assignment is not left to the model: Google OR-Tools' CP-SAT solver forms the teams under real constraints, and the model then writes a one-line explanation of why each team was grouped the way it was.\n\nThe LLM lives behind one file, and if it is unavailable every call falls back to a simple heuristic, so the app still runs. Backend in FastAPI, frontend in React and TypeScript, each deployable on its own.",
+  },
+  {
     id: "giraffe",
     domains: ["Systems"],
     title: "Giraffe — Concurrent Board Server",
@@ -215,6 +228,7 @@ export type ExperienceEntry = {
   current?: boolean;
   bullets?: string[];
   note?: string;
+  badges?: string[];
   summary?: string;
   projects?: ExperienceProject[];
 };
@@ -484,21 +498,22 @@ export const experience: ExperienceEntry[] = [
       "Researched AI music composition using multi-objective Differential Evolution and evolutionary clustering.",
     ],
   },
-  // CMU_HIDDEN — re-enable by removing the comment markers when ready to go public
-  /* {
+  {
     company: "Carnegie Mellon University",
-    role: "MISM BIDA",
-    period: "Aug 2026",
+    role: "M.S. Information Systems Management",
+    period: "Aug 2026 – Present",
     location: "Pittsburgh, PA",
     type: "education",
-    note: "Master's in Information Systems Management, Business Intelligence & Data Analytics. Starting fall 2026.",
-  }, */
+    current: true,
+    note: "Master of Information Systems Management, Business Intelligence & Data Analytics track. Teaching assistant for 11-785 Introduction to Deep Learning. Graduate Student Assembly finance representative. Heinz AI Club, fencing club and dance club.",
+  },
   {
     company: "Mahindra University",
     role: "B.Tech Computer Science",
     period: "2021 – Jun 2025",
     location: "Hyderabad, India",
     type: "education",
-    note: "Bachelor of Technology in Computer Science. Graduated in the top 10 of my batch, holding a merit scholarship for all four years. Strong focus on distributed systems, machine learning, and systems programming.",
+    badges: ["Top 10 of batch", "4-Year Merit Scholar"],
+    note: "Bachelor of Technology in Computer Science. Strong focus on distributed systems, machine learning, and systems programming.",
   },
 ];
